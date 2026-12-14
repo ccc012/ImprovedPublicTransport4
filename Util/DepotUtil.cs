@@ -50,6 +50,15 @@ namespace ImprovedPublicTransport.Util
             if (lineInfo.m_vehicleType != VehicleInfo.VehicleType.None
                 && lineInfo.m_vehicleType == depotSlotInfo.m_vehicleType)
             {
+                // Buses, tourist buses, taxis and evacuation buses all share VehicleType.Car. Vanilla
+                // DepotAI.StartTransfer only spawns when the depot slot's vehicle reason matches, so a
+                // Sightseeing Bus Depot accepted for a regular bus line silently never spawns anything.
+                if (lineInfo.m_vehicleType == VehicleInfo.VehicleType.Car
+                    && lineInfo.m_transportType != depotSlotInfo.m_transportType)
+                {
+                    return false;
+                }
+
                 return true;
             }
 
